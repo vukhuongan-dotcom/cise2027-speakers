@@ -1,0 +1,24 @@
+{
+  "name": "CISE 2027 — Quản Lý Giáo Sư Quốc Tế",
+  "short_name": "CISE 2027 GS",
+  "description": "Hệ thống điều hành 16 Giáo sư Quốc tế Khối Ngoại Tổng Quát — Bệnh viện Bình Dân (23–24/04/2027)",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#FFFFFF",
+  "lang": "vi",
+  "icons": [
+    {
+      "src": "./img/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./img/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

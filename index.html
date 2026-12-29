@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light" data-build-ver="2612291720" data-static-mode="1">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#FAF9F6" id="metaThemeColor" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>CISE 2027 — Điều Hành Giáo Sư Quốc Tế (Bệnh viện Bình Dân)</title>
+  <link rel="icon" type="image/png" href="./img/favicon-48.png" />
+  <link rel="apple-touch-icon" href="./img/apple-touch-icon.png" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="stylesheet" href="./css/app.bundle.css?v=2612291720" />
+</head>
+<body>
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- 2-Column Editorial Login (Ẩn mặc định; Local Bypass vào thẳng Dashboard) -->
+  <section id="loginScreen" class="login-screen hidden" aria-label="Đăng nhập hệ thống CISE 2027">
+    <div class="login-sheet">
+      <div class="login-editorial-cover">
+        <div>
+          <div class="login-cover-rule"></div>
+          <div class="login-cover-kicker">Bệnh viện Bình Dân · Khối Ngoại Tổng Quát</div>
+          <h1 class="login-cover-title">CISE 2027 — Điều Hành Diễn Giả Quốc Tế</h1>
+          <p class="login-cover-desc">Hệ thống điều phối Giáo sư Quốc tế đã xác nhận và chuyên gia chờ xác nhận tại JW Marriott Hotel &amp; Suites Saigon.</p>
+        </div>
+        <div class="login-cover-meta">
+          <div>Ngày hội nghị: <span class="mono-metric" style="color:#FFFFFF;">23–24/04/2027</span></div>
+          <div>Bảo mật Zero-Passport: Bản scan hộ chiếu lưu giữ riêng tại Google Drive Bệnh viện Bình Dân.</div>
+        </div>
+      </div>
+
+      <div class="login-form-pane">
+        <div>
+          <h2 class="login-form-title">Đăng nhập hệ thống</h2>
+          <p class="login-form-sub">Cổng điều hành học thuật, hậu cần &amp; hiện trường JW Marriott.</p>
+        </div>
+        <form id="loginForm" autocomplete="on">
+          <div class="login-field">
+            <label class="form-label" for="loginUsername">Tên đăng nhập</label>
+            <input id="loginUsername" name="username" class="input" type="text" required autocomplete="username" placeholder="Nhập tên tài khoản được cấp" />
+          </div>
+          <div class="login-field">
+            <label class="form-label" for="loginPassword">Mật khẩu</label>
+            <input id="loginPassword" name="password" class="input" type="password" required autocomplete="current-password" placeholder="Nhập mật khẩu" />
+          </div>
+          <label style="display:flex;align-items:center;gap:8px;font-size:13px;margin-bottom:14px;cursor:pointer;min-height:44px;">
+            <input id="rememberUsername" type="checkbox" checked />
+            <span>Nhớ tên đăng nhập trên thiết bị này</span>
+          </label>
+          <div id="loginError" class="login-error hidden"></div>
+          <button id="loginSubmitBtn" type="submit" class="btn btn-primary" style="width:100%;">Đăng nhập hệ thống</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Editorial Shell -->
+  <div id="appShell" class="app-shell hidden">
+    <a href="#viewContainer" class="skip-link">Chuyển tới nội dung chính</a>
+    <div id="presentationExitBar" class="presentation-exit-bar hidden">
+      <div class="presentation-exit-inner">
+        <span><strong>Chế độ Trình chiếu Ban Giám đốc (BGD)</strong> — Đã ẩn ghi chú nội bộ và liên kết thao tác tác nghiệp.</span>
+        <button id="exitPresentationBtn" type="button" class="btn btn-sm btn-gold">Thoát trình chiếu (Esc)</button>
+      </div>
+    </div>
+
+    <header class="masthead">
+      <div class="masthead-top">
+        <div class="brand-lockup">
+          <img class="brand-logo" src="./img/icon-192.png" alt="Logo CISE 2027" />
+          <div>
+            <div class="brand-kicker">Bệnh viện Bình Dân · Khối Ngoại Tổng Quát</div>
+            <div class="brand-title">CISE 2027 — Điều Hành Giáo Sư Quốc Tế</div>
+          </div>
+        </div>
+
+        <div class="masthead-actions">
+          <span id="offlineIndicator" class="badge badge-slate hidden">Ngoại tuyến (Cache)</span>
+          <div class="user-pill hide-mobile">
+            <strong id="userFullName">—</strong>
+            <span id="userRoleLabel" class="muted-note">—</span>
+          </div>
+          <button id="presentationToggleBtn" type="button" class="btn btn-sm btn-gold">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+            <span>Trình chiếu BGD</span>
+          </button>
+          <button id="themeToggleBtn" type="button" class="btn btn-sm" aria-pressed="false" aria-label="Chế độ Tối" title="Chế độ Tối">
+            <span id="themeToggleIcon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
+            <span id="themeToggleLabel">Chế độ Tối</span>
+          </button>
+          <button id="printReportBtn" type="button" class="btn btn-sm hide-mobile">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            <span>In A4</span>
+          </button>
+          <button id="refreshDataBtn" type="button" class="btn btn-sm btn-primary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            <span>Làm mới</span>
+          </button>
+          <button id="logoutBtn" type="button" class="btn btn-sm internal-only">Đăng xuất</button>
+        </div>
+      </div>
+
+      <div class="masthead-nav-wrap">
+        <nav id="sidebarNav" class="masthead-nav" aria-label="Điều hướng phân hệ">
+          <button type="button" class="nav-item active" data-view="dashboard"><span>Tổng quan</span><span class="nav-badge" id="badgeConfirmed">7</span></button>
+          <button type="button" class="nav-item" data-view="dossier"><span>Hồ sơ &amp; Thư mời</span><span class="nav-badge" id="badgeDossier" title="Số Giáo sư đã đủ cả CV gốc và thư mời chính thức BVBD">6/7</span></button>
+          <button type="button" class="nav-item" data-view="academic"><span>Học thuật &amp; Lịch phiên</span><span class="nav-badge" id="badgeSessions">0</span></button>
+          <button type="button" class="nav-item" data-view="travel"><span>Vé bay &amp; Lưu trú</span><span class="nav-badge" id="badgeTravel">5/7</span></button>
+          <button type="button" class="nav-item" data-view="onsite"><span>Hiện trường (20–25/04)</span><span class="nav-badge" id="badgeOnsite">Live</span></button>
+          <button type="button" class="nav-item internal-only" data-view="milestones"><span>Mốc hạn &amp; Nhắc Zalo</span><span class="nav-badge" id="badgeUrgent">0</span></button>
+          <button type="button" class="nav-item internal-only hidden" data-view="pending"><span>Chờ xác nhận</span><span class="nav-badge" id="badgePending">02</span></button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="viewContainer" class="view-container" tabindex="-1"></main>
+
+    <!-- Mobile Bottom Bar (<=768px) -->
+    <nav id="mobileBottomNav" class="mobile-bottom-nav" aria-label="Điều hướng nhanh di động">
+      <button type="button" class="mbn-btn active" data-mview="dashboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        <span>Tổng quan</span>
+      </button>
+      <button type="button" class="mbn-btn" data-mview="dossier">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        <span>Hồ sơ</span>
+      </button>
+      <button type="button" class="mbn-btn" data-mview="onsite">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <span>Hiện trường</span>
+      </button>
+      <button type="button" class="mbn-btn internal-only" data-mview="milestones">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <span>Mốc hạn</span>
+      </button>
+      <button type="button" class="mbn-btn" id="mobileMoreBtn" aria-label="Mở thêm phân hệ">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+        <span>Thêm</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Mobile More Sheet -->
+  <div id="mobileMoreSheet" class="mobile-more-sheet hidden" role="dialog" aria-modal="true" aria-label="Phân hệ khác">
+    <div class="mobile-more-inner">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+        <strong style="font-family:var(--font-display);font-size:17px;">Chuyển phân hệ</strong>
+        <button type="button" class="btn btn-sm" id="closeMoreSheetBtn">Đóng</button>
+      </div>
+      <button type="button" class="btn" data-sheet-view="academic">Học thuật &amp; Lịch phiên</button>
+      <button type="button" class="btn" data-sheet-view="travel">Vé bay &amp; Lưu trú</button>
+      <button type="button" class="btn internal-only" data-sheet-view="pending">Nhóm Chờ xác nhận</button>
+      <button type="button" class="btn" id="sheetPrintBtn">In báo cáo A4</button>
+    </div>
+  </div>
+
+  <!-- Right Slide-Over Dossier Drawer -->
+  <div id="speakerModalBackdrop" class="drawer-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalSpeakerTitle">
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <div class="drawer-profile-mini" id="modalHeadProfile">
+          <h2 id="modalSpeakerTitle" class="drawer-title">Chi tiết Giáo sư</h2>
+        </div>
+        <div class="drawer-head-actions">
+          <button id="modalCopyZaloBtn" type="button" class="btn btn-sm internal-only">Copy Zalo</button>
+          <button id="closeModalBtn" class="btn btn-sm" type="button" aria-label="Đóng hộp thoại">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            <span>Đóng</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="modalTabs" class="drawer-tabs">
+        <button class="drawer-tab active" data-mtab="profile" type="button">Hồ sơ &amp; Thư mời</button>
+        <button class="drawer-tab" data-mtab="logistics" type="button">Vé bay &amp; Khách sạn</button>
+        <button class="drawer-tab" data-mtab="sessions" type="button">Bài báo cáo</button>
+        <button class="drawer-tab hidden internal-only" id="tabRestrictedBtn" data-mtab="restricted" type="button">Quản trị &amp; Tài chính</button>
+        <button class="drawer-tab" data-mtab="comms" type="button">Nhật ký trao đổi</button>
+      </div>
+
+      <div id="modalBody" class="drawer-body"></div>
+
+      <div id="modalFooter" class="drawer-footer">
+        <span id="modalFooterHint" class="muted-note">Kiểm tra tự động OCC &amp; DLP Zero-Passport</span>
+        <div style="display:flex;gap:8px;">
+          <button id="cancelModalBtn" class="btn" type="button">Hủy</button>
+          <button id="saveModalBtn" class="btn btn-primary" type="button">Lưu thay đổi</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script defer src="./js/api.js?v=2612291720"></script>
+  <script defer src="./js/ui-helpers.js?v=2612291720"></script>
+  <script defer src="./js/zalo-templates.js?v=2612291720"></script>
+  <script defer src="./js/views-dashboard.js?v=2612291720"></script>
+  <script defer src="./js/views-modules.js?v=2612291720"></script>
+  <script defer src="./js/modal-speaker.js?v=2612291720"></script>
+  <script defer src="./js/theme-transition.js?v=2612291720"></script>
+  <script defer src="./js/app.js?v=2612291720"></script>
+</body>
+</html>
